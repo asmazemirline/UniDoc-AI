@@ -5,11 +5,15 @@
 ```text
 ├── data/
 │   ├── corpus/          # metadata.csv et documents/*.md
-│   └── chunks.jsonl     # généré par la partie 1
+│   ├── chunks.jsonl     # généré par la partie 1
+│   └── chroma/          # généré par la partie 2 (absent de git)
 ├── src/
-│   └── prepare_corpus.py
+│   ├── prepare_corpus.py       # partie 1
+│   ├── vector_store.py         # partie 2 : base et recherche
+│   └── evaluate_retrieval.py   # partie 2 : mesure de la qualité
 ├── test/
-│   └── test_prepare_corpus.py
+│   ├── test_prepare_corpus.py
+│   └── test_vector_store.py
 ├── README.md
 └── requirements.txt
 ```
@@ -21,8 +25,11 @@ Python 3.10 ou plus. Depuis la racine du projet :
 ```bash
 python -m venv venv
 venv\Scripts\activate        # Linux/macOS : source venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
 ```
+
+La ligne `torch` installe la version sans carte graphique, plus légère et suffisante ici.
 
 ## Partie 1 : préparation du corpus
 
@@ -35,6 +42,55 @@ Lit `data/corpus` et écrit `data/chunks.jsonl`. Autres chemins et options :
 ```bash
 python src/prepare_corpus.py chemin/corpus -o sortie.jsonl --max-chars 800 --overlap 120
 ```
+
+## Partie 2 : embeddings et base vectorielle
+
+```bash
+python src/vector_store.py build
+python src/vector_store.py search "Combien de livres puis-je emprunter ?"
+```
+
+`build` lit `data/chunks.jsonl` et crée la base dans `data/chroma`. À relancer si le
+corpus change. Le premier lancement télécharge le modèle BGE-M3 (2,3 Go).
+
+Pour la partie 3, depuis un script placé dans `src/` :
+
+```python
+from vector_store import search
+
+for passage in search("Combien de livres puis-je emprunter ?", k=4):
+    passage["text"]       # extrait à donner au LLM et à afficher
+    passage["score"]      # plus il est proche de 1, plus le sens est proche
+    passage["metadata"]   # filename, section, title, url...
+```
+
+`search` renvoie toujours des passages, même pour une question hors sujet : c'est à la
+partie 4 de refuser quand le score est trop faible.
+
+Mesurer la qualité et comparer BGE-M3 à multilingual-e5-small :
+
+```bash
+python src/evaluate_retrieval.py
+```
+
+Résultats sur les 14 questions du corpus et 11 questions hors sujet :
+
+| Mesure | BGE-M3 | multilingual-e5-small |
+|---|---|---|
+| Bon passage en 1re position | 12/14 | 12/14 |
+| Bon passage dans les 4 premiers | 14/14 | 14/14 |
+| Rang moyen du bon passage | 1,36 | 1,36 |
+| Meilleur score, au plus bas (corpus) | 0,615 | 0,862 |
+| Meilleur score, au plus haut (hors sujet) | 0,543 | 0,844 |
+| Écart entre les deux | 0,072 | 0,018 |
+
+Les deux modèles trouvent aussi bien les passages. BGE-M3 est retenu car il sépare mieux
+les questions hors sujet de cette évaluation.
+
+Attention, un seuil de score ne suffit pas pour refuser : « Où manger à midi ? » trouve le bon
+passage avec seulement 0,48, alors qu'une question hors sujet atteint 0,54. Conseil pour la
+partie 4 : refuser d'office sous 0,45 environ (à tester avec plus de questions), et au-dessus,
+demander au LLM de répondre « information non disponible » si les passages ne répondent pas.
 
 ## Tests
 

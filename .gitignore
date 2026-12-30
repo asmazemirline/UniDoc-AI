@@ -18,3 +18,6 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Base vectorielle (se recrée avec : python src/vector_store.py build)
+data/chroma/
