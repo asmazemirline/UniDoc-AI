@@ -1,0 +1,151 @@
+
+===== Q01 : Puis-je m'inscrire après le 15 septembre ?
+[1] score 0.65 | documents/01_reglement_etudes.md | Règlement des études — Université X > Article 1 — Inscription administrative
+    L'inscription administrative doit être réalisée avant le 15 septembre. Au-delà de cette date, aucune inscription ne peut être validée sans dérogation exceptionnelle accordée par la scolarité.
+[2] score 0.55 | documents/10_notes_service_2026.md | Notes de service 2026 — Université X > Report de date
+    La date limite de dépôt des demandes de bourse est reportée au 15 octobre 2026 pour les étudiants ayant subi une interruption de parcours liée à la santé.
+[3] score 0.59 | documents/02_inscriptions.md | Procédure d'inscription — Université X > Dérogation
+    Une demande de dérogation peut être déposée jusqu'au 30 septembre en cas de force majeure, de maladie ou de changement de situation familiale. La décision est rendue sous 10 jours ouvrés.
+[4] score 0.60 | documents/02_inscriptions.md | Procédure d'inscription — Université X > Inscription administrative
+    L'inscription administrative est ouverte du 1er Aout au 15 septembre. Elle se fait sur la plateforme Progres.
+[5] score 0.51 | documents/03_examens.md | Modalités d'examen — Université X > Session principale
+    La session principale se déroule en Janvier. Les étudiants doivent se présenter 15 minutes avant le début de l'épreuve avec leur carte d'étudiant.
+RÉPONSE :  Non, vous ne pouvez pas m'inscrire après le 15 septembre, car l'inscription administrative est fermée après cette date [4]. Cependant, une dérogation exceptionnelle peut être accordée par la scolarité pour des cas de force majeure, de maladie ou de changement de situation familiale jusqu'au 30 septembre [3].
+Temps : 196.9 s
+
+===== Q02 : Quelle est la part de l'évaluation continue dans la note finale ?
+[1] score 0.70 | documents/01_reglement_etudes.md | Règlement des études — Université X > Article 3 — Évaluation
+    Chaque unité d'enseignement comprend une évaluation continue représentant 40 pour cent de la note finale et un examen final représentant 60 pour cent.
+[2] score 0.56 | documents/03_examens.md | Modalités d'examen — Université X > Calcul de la moyenne
+    La moyenne finale est calculée à partir de l'évaluation continue et de l'examen final selon les modalités définies dans le règlement des études.
+RÉPONSE :  La part de l'évaluation continue dans la note finale est de 40 pour cent. [1]
+Temps : 28.0 s
+
+===== Q03 : Quels documents faut-il pour demander une bourse sociale ?
+[1] score 0.62 | documents/04_bourses.md | Bourses et aides financières — Université X > Bourse sociale
+    La bourse sociale est attribuée aux étudiants dont le revenu familial mensuel est inférieur ou égal à 25 000 dinars, dont la moyenne est supérieure ou égale à 12 sur 20 et dont l'assiduité est supérieure ou égale à 16 sur 20.
+[2] score 0.60 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide d'urgence
+    Les étudiants rencontrant une difficulté financière exceptionnelle peuvent déposer une demande d'aide d'urgence auprès du service social. Cette aide ne dépend pas de la bourse sociale.
+[3] score 0.54 | documents/04_bourses.md | Bourses et aides financières — Université X > Justificatif de revenu
+    Un justificatif de revenu familial (relevés des émoluments) datant de moins de 12 mois doit être joint au dossier. Sans ce justificatif, la demande est considérée comme incomplète.
+[4] score 0.52 | documents/10_notes_service_2026.md | Notes de service 2026 — Université X > Report de date
+    La date limite de dépôt des demandes de bourse est reportée au 15 octobre 2026 pour les étudiants ayant subi une interruption de parcours liée à la santé.
+[5] score 0.55 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide complémentaire
+    Les étudiants salariés dont le revenu mensuel est inférieur à 15000 dinars peuvent demander une aide complémentaire, sous réserve de fournir une attestation de travail et un justificatif de revenu.
+RÉPONSE :  Pour demander une bourse sociale, il faut fournir les documents suivants :
+
+1. Un justificatif de revenu familial datant de moins de 12 mois [3].
+2. Un document attestant que le revenu familial mensuel est inférieur ou égal à 25 000 dinars [1].
+3. Un document attestant que la moyenne est supérieure ou égale à 12 sur 20 [1].
+4. Un document attestant que l'assiduité est supérieure ou égale à 16 sur 20 [1].
+
+La date limite de dépôt des demandes de bourse est le 15 octobre 2026 pour les étudiants ayant subi une interruption de parcours liée à la santé [4].
+Temps : 111.5 s
+
+===== Q04 : Un étudiant ayant une moyenne de 11 peut-il obtenir la bourse sociale ?
+[1] score 0.65 | documents/04_bourses.md | Bourses et aides financières — Université X > Bourse sociale
+    La bourse sociale est attribuée aux étudiants dont le revenu familial mensuel est inférieur ou égal à 25 000 dinars, dont la moyenne est supérieure ou égale à 12 sur 20 et dont l'assiduité est supérieure ou égale à 16 sur 20.
+[2] score 0.55 | documents/01_reglement_etudes.md | Règlement des études — Université X > Article 4 — Rattrapage
+    Un étudiant dont la moyenne finale est inférieure à 10 sur 20 peut présenter un rattrapage. Le rattrapage a lieu durant la session de Fevrier.
+[3] score 0.58 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide d'urgence
+    Les étudiants rencontrant une difficulté financière exceptionnelle peuvent déposer une demande d'aide d'urgence auprès du service social. Cette aide ne dépend pas de la bourse sociale.
+[4] score 0.56 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide complémentaire
+    Les étudiants salariés dont le revenu mensuel est inférieur à 15000 dinars peuvent demander une aide complémentaire, sous réserve de fournir une attestation de travail et un justificatif de revenu.
+RÉPONSE :  Non, un étudiant ayant une moyenne de 11 ne peut pas obtenir la bourse sociale, car la moyenne doit être supérieure ou égale à 12 sur 20 [1].
+Temps : 52.1 s
+
+===== Q05 : Combien d'appareils peuvent se connecter au Wi-Fi X-Campus ?
+[1] score 0.69 | documents/05_acces_numerique.md | Accès aux ressources numériques — Université X > Wi-Fi
+    Le réseau Wi-Fi « Université-X » est accessible dans tous les bâtiments. La connexion est limitée à trois appareils par étudiant.
+RÉPONSE :  Un étudiant peut se connecter à trois appareils au réseau Wi-Fi « Université-X ». [1]
+Temps : 23.0 s
+
+===== Q06 : Que faire si j'ai perdu l'accès à mon compte étudiant ?
+[1] score 0.68 | documents/05_acces_numerique.md | Accès aux ressources numériques — Université X > Perte d'accès
+    En cas de perte d'accès, l'étudiant doit contacter le support informatique. Le délai de rétablissement est de 48 heures ouvrées.
+[2] score 0.64 | documents/05_acces_numerique.md | Accès aux ressources numériques — Université X > Compte étudiant
+    Chaque étudiant reçoit un compte numérique lors de son inscription administrative. Ce compte donne accès à la messagerie, au portail pédagogique et à la bibliothèque numérique.
+[3] score 0.56 | documents/09_reglement_numerique_securite.md | Sécurité informatique — Université X > Phishing
+    Les étudiants ne doivent jamais communiquer leur mot de passe par courriel ou téléphone. L'université ne demande jamais de mot de passe.
+[4] score 0.53 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide d'urgence
+    Les étudiants rencontrant une difficulté financière exceptionnelle peuvent déposer une demande d'aide d'urgence auprès du service social. Cette aide ne dépend pas de la bourse sociale.
+[5] score 0.57 | documents/05_acces_numerique.md | Accès aux ressources numériques — Université X > Usage responsable
+    Le partage de compte est interdit. Toute utilisation abusive peut entraîner la suspension temporaire de l'accès.
+RÉPONSE :  Si vous avez perdu l'accès à votre compte étudiant, contactez le support informatique de l'Université X [1]. Le délai de rétablissement est de 48 heures ouvrées [1].
+Temps : 61.9 s
+
+===== Q07 : Quelle est la durée minimale d'un stage de licence ?
+[1] score 0.73 | documents/06_stages.md | Règlement des stages — Université X > Durée du stage
+    Le stage obligatoire de licence dure 12 semaines minimum. Le stage de master dure 16 semaines minimum.
+[2] score 0.59 | documents/06_stages.md | Règlement des stages — Université X > Gratification
+    La gratification minimale est fixée à 20 dinars par heure pour les stages de plus de deux mois.
+RÉPONSE :  La durée minimale d'un stage de licence est de 12 semaines, selon le règlement des stages de l'Université X [1].
+Temps : 41.7 s
+
+===== Q08 : La bibliothèque est-elle ouverte le samedi 3 octobre 2026 ?
+[1] score 0.69 | documents/10_notes_service_2026.md | Notes de service 2026 — Université X > Modification temporaire des horaires
+    En raison de travaux, la bibliothèque sera fermée le samedi 3 octobre 2026.
+[2] score 0.56 | documents/07_bibliotheque.md | Bibliothèque universitaire — Université X > Horaires
+    La bibliothèque est ouverte du Dimanche au Jeudi de 8 h à 20 h et le samedi de 9 h à 17 h.
+RÉPONSE :  Non, la bibliothèque est fermée le samedi 3 octobre 2026, en raison de travaux [1].
+Temps : 35.6 s
+
+===== Q09 : Un étudiant salarié avec un revenu familial inférieur à 15 000 dinars peut-il demander une aide complémentaire ?
+[1] score 0.80 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide complémentaire
+    Les étudiants salariés dont le revenu mensuel est inférieur à 15000 dinars peuvent demander une aide complémentaire, sous réserve de fournir une attestation de travail et un justificatif de revenu.
+RÉPONSE :  Oui, un étudiant salarié avec un revenu familial inférieur à 15 000 dinars peut demander une aide complémentaire, sous réserve de fournir une attestation de travail et un justificatif de revenu. [1]
+Temps : 35.5 s
+
+===== Q10 : Puis-je emprunter 12 livres à la bibliothèque ?
+[1] score 0.62 | documents/07_bibliotheque.md | Bibliothèque universitaire — Université X > Emprunt
+    Les étudiants peuvent emprunter jusqu'à 3 documents pour une durée de 21 jours. Le renouvellement est possible deux fois, sauf si le document est réservé par un autre usager.
+[2] score 0.48 | documents/05_acces_numerique.md | Accès aux ressources numériques — Université X > Wi-Fi
+    Le réseau Wi-Fi « Université-X » est accessible dans tous les bâtiments. La connexion est limitée à trois appareils par étudiant.
+[3] score 0.49 | documents/07_bibliotheque.md | Bibliothèque universitaire — Université X > Horaires
+    La bibliothèque est ouverte du Dimanche au Jeudi de 8 h à 20 h et le samedi de 9 h à 17 h.
+[4] score 0.50 | documents/07_bibliotheque.md | Bibliothèque universitaire — Université X > Retards
+    Au-delà de la date de retour, une suspension d'emprunt d'une semaine par document est appliquée.
+RÉPONSE :  Non, il n'est pas possible d'emprunter 12 livres à la bibliothèque de l'Université X, car les étudiants peuvent emprunter jusqu'à 3 documents pour une durée de 21 jours [1].
+Temps : 44.2 s
+
+===== Q11 : L'université peut-elle me demander mon mot de passe par courriel ?
+[1] score 0.73 | documents/09_reglement_numerique_securite.md | Sécurité informatique — Université X > Phishing
+    Les étudiants ne doivent jamais communiquer leur mot de passe par courriel ou téléphone. L'université ne demande jamais de mot de passe.
+[2] score 0.66 | documents/05_acces_numerique.md | Accès aux ressources numériques — Université X > Mot de passe
+    Le mot de passe doit être changé lors de la première connexion. Il doit contenir au moins 12 caractères, une majuscule, un chiffre et un caractère spécial.
+RÉPONSE :  L'université ne peut pas vous demander votre mot de passe par courriel, selon les règles de sécurité informatique de l'Université X [1].
+Temps : 29.7 s
+
+===== Q12 : Que se passe-t-il si je suis absent à un examen sans justificatif ?
+[1] score 0.70 | documents/03_examens.md | Modalités d'examen — Université X > Absence à l'examen
+    Une absence justifiée par un certificat médical permet de bénéficier d'une épreuve de remplacement. L'absence non justifiée entraîne la note de zéro.
+[2] score 0.58 | documents/01_reglement_etudes.md | Règlement des études — Université X > Article 2 — Assiduité
+    La présence aux travaux dirigés est obligatoire. Trois absences non justifiées entraînent l’exclusion du module.
+RÉPONSE :  En l'absence de justificatif, une absence à un examen entraîne la note de zéro, selon les modalités d'examen de l'Université X [1].
+Temps : 36.5 s
+
+===== Q13 : Quand a lieu la session de rattrapage ?
+[1] score 0.75 | documents/03_examens.md | Modalités d'examen — Université X > Session de rattrapage
+    La session de rattrapage se déroule en Fevrier. Elle est ouverte aux étudiants ayant obtenu une moyenne inférieure à 10 sur 20.
+[2] score 0.69 | documents/01_reglement_etudes.md | Règlement des études — Université X > Article 4 — Rattrapage
+    Un étudiant dont la moyenne finale est inférieure à 10 sur 20 peut présenter un rattrapage. Le rattrapage a lieu durant la session de Fevrier.
+RÉPONSE :  La session de rattrapage a lieu en Février. [1], [2]
+Temps : 24.2 s
+
+===== Q14 : Quelle est la politique de l'université concernant les fusées étudiantes ?
+[1] score 0.47 | documents/09_reglement_numerique_securite.md | Sécurité informatique — Université X > Phishing
+    Les étudiants ne doivent jamais communiquer leur mot de passe par courriel ou téléphone. L'université ne demande jamais de mot de passe.
+RÉPONSE :  Information non disponible dans les documents fournis.
+Temps : 12.5 s
+
+===== Q15 : Puis-je obtenir une bourse si mon justificatif de revenu manque ?
+[1] score 0.67 | documents/04_bourses.md | Bourses et aides financières — Université X > Justificatif de revenu
+    Un justificatif de revenu familial (relevés des émoluments) datant de moins de 12 mois doit être joint au dossier. Sans ce justificatif, la demande est considérée comme incomplète.
+[2] score 0.55 | documents/03_examens.md | Modalités d'examen — Université X > Absence à l'examen
+    Une absence justifiée par un certificat médical permet de bénéficier d'une épreuve de remplacement. L'absence non justifiée entraîne la note de zéro.
+[3] score 0.59 | documents/04_bourses.md | Bourses et aides financières — Université X > Aide complémentaire
+    Les étudiants salariés dont le revenu mensuel est inférieur à 15000 dinars peuvent demander une aide complémentaire, sous réserve de fournir une attestation de travail et un justificatif de revenu.
+[4] score 0.55 | documents/04_bourses.md | Bourses et aides financières — Université X > Bourse sociale
+    La bourse sociale est attribuée aux étudiants dont le revenu familial mensuel est inférieur ou égal à 25 000 dinars, dont la moyenne est supérieure ou égale à 12 sur 20 et dont l'assiduité est supérieure ou égale à 16 sur 20.
+RÉPONSE :  Non, vous ne pouvez pas obtenir une bourse si votre justificatif de revenu familial manque, car il est nécessaire de le joindre au dossier pour que la demande soit considérée comme complète [1].
+Temps : 58.1 s

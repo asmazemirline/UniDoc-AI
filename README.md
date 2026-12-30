@@ -4,16 +4,18 @@
 
 ```text
 ├── data/
-│   ├── corpus/          # metadata.csv et documents/*.md
+│   ├── corpus/          # metadata.csv, questions_test.csv et documents/*.md
 │   ├── chunks.jsonl     # généré par la partie 1
 │   └── chroma/          # généré par la partie 2 (absent de git)
 ├── src/
-│   ├── prepare_corpus.py       # partie 1
+│   ├── prepare_corpus.py       # partie 1 : charge et découpe les documents
 │   ├── vector_store.py         # partie 2 : base et recherche
-│   └── evaluate_retrieval.py   # partie 2 : mesure de la qualité
+│   ├── evaluate_retrieval.py   # partie 2 : mesure de la qualité
+│   └── rag_pipeline.py         # partie 3 : sélection des passages, prompt, appel au LLM
 ├── test/
 │   ├── test_prepare_corpus.py
-│   └── test_vector_store.py
+│   ├── test_vector_store.py
+│   └── test_rag.py             # partie 3 : passe les 15 questions dans le pipeline
 ├── README.md
 └── requirements.txt
 ```
@@ -30,6 +32,26 @@ python -m pip install -r requirements.txt
 ```
 
 La ligne `torch` installe la version sans carte graphique, plus légère et suffisante ici.
+
+Pour générer des réponses (partie 3), installer aussi Ollama (https://ollama.com/download),
+qui ne s'installe pas avec pip, puis télécharger le modèle :
+
+```bash
+ollama pull mistral
+```
+
+Téléchargements au premier usage : BGE-M3 (2,3 Go), Mistral (environ 4 Go) et
+multilingual-e5-small (seulement pour `evaluate_retrieval.py`).
+
+## Lancement rapide
+
+Depuis la racine, dans cet ordre :
+
+```bash
+python src/prepare_corpus.py
+python src/vector_store.py build
+python src/rag_pipeline.py --ollama mistral
+```
 
 ## Partie 1 : préparation du corpus
 
@@ -92,6 +114,43 @@ passage avec seulement 0,48, alors qu'une question hors sujet atteint 0,54. Cons
 partie 4 : refuser d'office sous 0,45 environ (à tester avec plus de questions), et au-dessus,
 demander au LLM de répondre « information non disponible » si les passages ne répondent pas.
 
+## Partie 3 : pipeline RAG
+
+```bash
+python src/rag_pipeline.py "Puis-je m'inscrire après le 15 septembre ?"                    # passages et prompt
+python src/rag_pipeline.py "Puis-je m'inscrire après le 15 septembre ?" --ollama mistral   # avec réponse du llm
+python src/rag_pipeline.py --ollama mistral     # mode interactif (Entrée pour quitter)
+python src/rag_pipeline.py --verifier           # contrôle de la sélection, sans LLM
+```
+
+Sélection des passages : recherche large des candidats, filtre par score (plancher et écart
+avec le meilleur), puis MMR pour limiter les répétitions. Les réglages sont en haut du
+fichier : `CANDIDATES`, `MAX_K`, `MIN_SCORE`, `MARGIN`, `LAMBDA`. L'option `-k` change le
+nombre maximal de passages.
+
+a utiliser pour la partie 4, depuis un script placé dans `src/` :
+
+```python
+from rag_pipeline import answer_question
+
+result = answer_question(question, llm=ma_fonction)  # ma_fonction(system, user) -> str
+result["answer"]     # réponse (None sans LLM, sauf refus direct)
+result["passages"]   # source_id, chunk_id, text, score, metadata
+```
+
+Les passages récupérés ne sont pas tous utilisés par la réponse : afficher comme sources
+ceux qui sont cités (`[1]`, `[2]`...).
+
+### Essai des 15 questions
+
+```bash
+python test/test_rag.py                    # recherche seule or retourne les passage des doc concernés
+python test/test_rag.py --ollama mistral   # avec réponses du llm
+```
+
+Les sorties sont enregistrées telles quelles dans `data/resultats_questions.txt`, sans
+notation automatique.
+
 ## Tests
 
 ```bash
@@ -129,3 +188,5 @@ La taille est mesurée en caractères, pas en tokens.
 
 Le programme s'arrête si un fichier n'a pas de ligne dans `metadata.csv`, ou
 l'inverse. Les fichiers UTF-8 et UTF-16 (avec BOM) sont acceptés.
+
+Avec `--ollama`, une erreur « connexion refusée » signifie qu'Ollama n'est pas démarré.
