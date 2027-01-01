@@ -12,10 +12,24 @@ from rag_pipeline import ollama_llm
 BASELINE_PROMPT = "Tu es l'assistant de l'université X. Réponds en français, de façon concise."
 NOTES = ["", "correct", "partiel", "faux"]
 
-st.set_page_config(page_title="Assistant documentaire, université X", layout="wide")
-st.title("Assistant documentaire de l'université X")
+st.set_page_config(page_title="Assistant documentaire, université X", layout="centered")
 
-model = st.sidebar.text_input("Modèle Ollama", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+st.markdown("""<style>
+.block-container {max-width: 880px; padding-top: 3.5rem;}
+.entete {border-left: 5px solid #1F4E79; padding-left: 16px; margin-bottom: 1.5rem;}
+.entete h1 {font-size: 1.7rem; padding: 0;}
+.entete p {margin: 0; opacity: .7;}
+</style>
+<div class="entete"><h1>Assistant documentaire</h1>
+<p>Université X. Réponses fondées sur les documents officiels, avec leurs sources.</p></div>""",
+            unsafe_allow_html=True)
+
+with st.sidebar:
+    st.subheader("Réglages")
+    model = st.text_input("Modèle Ollama", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    st.divider()
+    st.caption("Thèmes couverts : inscriptions, examens, bourses, accès numérique, "
+               "stages, bibliothèque et vie étudiante.")
 llm = ollama_llm(model)
 questions = load_questions()
 
@@ -39,33 +53,36 @@ def run_safely(function, *args):
 
 
 def show_rag(result: dict, seconds: float) -> None:
-    if result["refused"]:
-        st.warning(result["answer"])
-    else:
-        st.markdown(result["answer"])
+    with st.container(border=True):
+        if result["refused"]:
+            st.warning(result["answer"])
+        else:
+            st.markdown(result["answer"])
+        st.caption(f"Temps de réponse : {seconds} s")
     if result["sources"]:
-        st.markdown("**Sources**")
+        st.markdown("**Sources utilisées**")
     for s in result["sources"]:
-        with st.expander(f"[{s['number']}] {s['filename']}, section « {s['section']} »"):
-            st.caption(f"{s['title']}, version {s['version']} du {s['date']}")
+        with st.expander(f"[{s['number']}] {s['title']}, section « {s['section']} »"):
+            st.caption(f"{s['filename']}, version {s['version']} du {s['date']}")
             st.text(s["excerpt"])
     for warning in result["warnings"]:
-        st.info(warning)
-    st.caption(f"Temps : {seconds} s")
+        st.caption(f"À vérifier : {warning}")
 
 
 def question_input(key: str):
     """Renvoie la question envoyée, ou None."""
-    example = st.selectbox("Exemple", [""] + [q["question"] for q in questions], key=f"ex_{key}")
     with st.form(f"form_{key}"):
-        typed = st.text_input("Ou écrivez votre question")
-        sent = st.form_submit_button("Envoyer")
+        question = st.selectbox(
+            "Votre question", [q["question"] for q in questions], index=None,
+            placeholder="Écrivez une question ou choisissez un exemple",
+            accept_new_options=True, key=f"q_{key}")
+        sent = st.form_submit_button("Envoyer", type="primary")
     if not sent:
         return None
-    question = typed.strip() or example
-    if not question:
-        st.info("Choisissez un exemple ou écrivez une question.")
-    return question or None
+    if not question or not question.strip():
+        st.info("Écrivez ou choisissez une question.")
+        return None
+    return question.strip()
 
 
 tab_chat, tab_compare, tab_eval = st.tabs(["Assistant", "Comparaison", "Évaluation"])
@@ -90,11 +107,12 @@ with tab_compare:
         st.subheader(question)
         left, right = st.columns(2)
         with left:
-            st.markdown("### LLM seul")
-            st.markdown(alone[0])
-            st.caption(f"Temps : {alone[1]} s")
+            st.markdown("#### LLM seul")
+            with st.container(border=True):
+                st.markdown(alone[0])
+                st.caption(f"Temps de réponse : {alone[1]} s")
         with right:
-            st.markdown("### Système RAG")
+            st.markdown("#### Système RAG")
             show_rag(*rag)
 
 with tab_eval:
