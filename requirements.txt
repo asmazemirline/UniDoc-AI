@@ -3,3 +3,5 @@ pytest>=7
 # Partie 2 : embeddings et base vectorielle
 chromadb>=1.5,<2
 sentence-transformers>=5,<7
+# Partie 5 : interface
+streamlit>=1.40,<2
