@@ -12,26 +12,44 @@ from rag_pipeline import ollama_llm
 BASELINE_PROMPT = "Tu es l'assistant de l'université X. Réponds en français, de façon concise."
 NOTES = ["", "correct", "partiel", "faux"]
 
-st.set_page_config(page_title="Assistant documentaire, université X", layout="centered")
+st.set_page_config(page_title="Université X, assistant étudiant", layout="centered")
 
 st.markdown("""<style>
-.block-container {max-width: 880px; padding-top: 3.5rem;}
-.entete {border-left: 5px solid #1F4E79; padding-left: 16px; margin-bottom: 1.5rem;}
-.entete h1 {font-size: 1.7rem; padding: 0;}
-.entete p {margin: 0; opacity: .7;}
+.stApp {background: #F4F4F5;}
+header[data-testid="stHeader"] {background: transparent;}
+.block-container {max-width: 900px; padding-top: 2rem;}
+.hero {background: #E4E4E7; border-radius: 18px;
+       padding: 34px 36px; margin-bottom: 1.5rem;}
+.hero, .hero h1 {color: #27272A;}
+.hero h1 {font-size: 2rem; padding: 0 0 6px 0;}
+.hero p {margin: 0; font-size: 1.05rem;}
+.hero .marque {font-size: .85rem; letter-spacing: 2px; opacity: .85; margin-bottom: 10px;}
+div[data-testid="stButton"] button, div[data-testid="stExpander"],
+div[data-testid="stForm"], div[data-testid="stChatMessage"] {background: #FFFFFF;}
+div[data-testid="stButton"] button {border: 1px solid #D4D4D8; border-radius: 12px; color: #27272A;}
+div[data-testid="stButton"] button:hover {border-color: #71717A; background: #E4E4E7;}
+.st-key-themes button {height: 130px;}
+.st-key-themes button * {white-space: normal !important; overflow: visible !important;
+                         text-overflow: clip !important;}
+.stBottom, .stBottom > div, div[data-testid="stBottomBlockContainer"] {background: #F4F4F5;}
+div[data-testid="stChatInput"] > div {background: #FFFFFF;}
 </style>
-<div class="entete"><h1>Assistant documentaire</h1>
-<p>Université X. Réponses fondées sur les documents officiels, avec leurs sources.</p></div>""",
-            unsafe_allow_html=True)
+<div class="hero"><p class="marque">UNIVERSITÉ X</p>
+<h1>Bienvenue sur votre assistant étudiant</h1>
+</div>""", unsafe_allow_html=True)
 
-with st.sidebar:
-    st.subheader("Réglages")
-    model = st.text_input("Modèle Ollama", DEFAULT_MODEL).strip() or DEFAULT_MODEL
-    st.divider()
-    st.caption("Thèmes couverts : inscriptions, examens, bourses, accès numérique, "
-               "stages, bibliothèque et vie étudiante.")
+model = DEFAULT_MODEL
 llm = ollama_llm(model)
 questions = load_questions()
+
+THEMES = [
+    (":material/how_to_reg:", "Inscriptions", "Puis-je m'inscrire après le 15 septembre ?"),
+    (":material/edit_note:", "Examens", "Que se passe-t-il si je suis absent à un examen sans justificatif ?"),
+    (":material/savings:", "Bourses", "Quels documents faut-il pour demander une bourse sociale ?"),
+    (":material/wifi:", "Compte numérique", "Que faire si j'ai perdu l'accès à mon compte étudiant ?"),
+    (":material/work:", "Stages", "Quelle est la durée minimale d'un stage de licence ?"),
+    (":material/menu_book:", "Bibliothèque", "Puis-je emprunter 12 livres à la bibliothèque ?"),
+]
 
 
 def timed(function, *args):
@@ -85,16 +103,38 @@ def question_input(key: str):
     return question.strip()
 
 
+def student_page() -> None:
+    history = st.session_state.setdefault("history", [])
+    clicked = None
+    zone = st.container()  # la conversation reste au-dessus du champ de saisie
+    with zone:
+        if not history:
+            st.markdown("#### Que cherchez-vous ?")
+            with st.container(key="themes"):
+                columns = st.columns(3)
+                for i, (icon, name, example) in enumerate(THEMES):
+                    if columns[i % 3].button(f"**{name}**  \n{example}", icon=icon, use_container_width=True):
+                        clicked = example
+        for question, result, seconds in history:
+            st.chat_message("user", avatar=":material/person:").write(question)
+            with st.chat_message("assistant", avatar=":material/school:"):
+                show_rag(result, seconds)
+    question = st.chat_input("Écrivez votre question ici") or clicked
+    if question:
+        with zone:
+            st.chat_message("user", avatar=":material/person:").write(question)
+            if output := run_safely(generate_answer, question, llm):
+                history.append((question, *output))
+                st.rerun()
+    if history and st.button("Nouvelle conversation", icon=":material/refresh:"):
+        history.clear()
+        st.rerun()
+
+
 tab_chat, tab_compare, tab_eval = st.tabs(["Assistant", "Comparaison", "Évaluation"])
 
 with tab_chat:
-    if question := question_input("chat"):
-        if output := run_safely(generate_answer, question, llm):
-            st.session_state.chat = (question, *output)
-    if "chat" in st.session_state:
-        question, result, seconds = st.session_state.chat
-        st.subheader(question)
-        show_rag(result, seconds)
+    student_page()
 
 with tab_compare:
     if question := question_input("compare"):
